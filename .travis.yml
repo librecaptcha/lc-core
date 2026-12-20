@@ -1,7 +1,7 @@
 language: scala
 jdk: openjdk17
 scala:
-        - 2.13.2
+        - 3.9.0
 script:
         - sbt ++$TRAVIS_SCALA_VERSION compile
         - sbt "scalafixAll --check"
