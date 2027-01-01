@@ -1,5 +1,10 @@
 set -ex
 
+if ! command -v tesseract >/dev/null 2>&1; then
+  echo "Tesseract OCR is required; install it with: sudo apt-get install tesseract-ocr" >&2
+  exit 1
+fi
+
 JAR_PATH=target/out/jvm/scala-3.9.0/librecaptcha/LibreCaptcha.jar
 
 launch_java() {
