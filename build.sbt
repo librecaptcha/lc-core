@@ -41,4 +41,7 @@ ThisBuild / assemblyMergeStrategy := {
 run / fork := true
 
 Test / fork := true
-Test / forkOptions := ForkOptions().withRunJVMOptions(Vector("-Djava.awt.headless=true"))
+Test / parallelExecution := false
+Test / forkOptions := Def.uncached(
+  ForkOptions().withRunJVMOptions(Vector("-Djava.awt.headless=true"))
+)
