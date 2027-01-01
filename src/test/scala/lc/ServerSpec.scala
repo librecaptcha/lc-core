@@ -5,7 +5,7 @@ import org.scalatest.BeforeAndAfterAll
 import java.net.{HttpURLConnection, URL}
 import java.io.{BufferedReader, InputStreamReader, OutputStreamWriter}
 import lc.LCFramework
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 
 class ServerSpec extends AnyFunSuite with BeforeAndAfterAll {
 

@@ -1,7 +1,7 @@
 package lc.captchas
 
-import com.sksamuel.scrimage._
-import com.sksamuel.scrimage.filter._
+import com.sksamuel.scrimage.*
+import com.sksamuel.scrimage.filter.*
 import java.awt.image.BufferedImage
 import java.awt.Font
 import java.awt.Color
@@ -9,7 +9,7 @@ import java.awt.Graphics2D
 import java.awt.RenderingHints
 import lc.captchas.interfaces.ChallengeProvider
 import lc.captchas.interfaces.Challenge
-import java.util.{List => JavaList, Map => JavaMap}
+import java.util.{List as JavaList, Map as JavaMap}
 import java.io.ByteArrayOutputStream
 import lc.misc.PngImageWriter
 import lc.misc.HelperFunctions

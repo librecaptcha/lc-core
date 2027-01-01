@@ -9,7 +9,7 @@ import java.awt.image.BufferedImage
 import java.awt.Color
 import lc.captchas.interfaces.ChallengeProvider
 import lc.captchas.interfaces.Challenge
-import java.util.{List => JavaList, Map => JavaMap}
+import java.util.{List as JavaList, Map as JavaMap}
 import lc.misc.PngImageWriter
 
 class LabelCaptcha extends ChallengeProvider {

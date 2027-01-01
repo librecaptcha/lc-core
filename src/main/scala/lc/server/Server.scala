@@ -1,7 +1,7 @@
 package lc.server
 
-import zio.blocks.schema._
-import zio.blocks.schema.json._
+import zio.blocks.schema.*
+import zio.blocks.schema.json.*
 import lc.core.CaptchaManager
 import lc.core.ErrorMessageEnum
 import lc.core.{Answer, ByteConvert, Error, Id, Parameters}
@@ -11,7 +11,7 @@ import scala.io.Source
 import java.net.InetSocketAddress
 import java.util
 import java.nio.ByteBuffer
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 
 class Server(
     address: String,

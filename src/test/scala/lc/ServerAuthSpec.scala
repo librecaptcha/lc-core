@@ -4,7 +4,7 @@ import org.scalatest.funsuite.AnyFunSuite
 import java.net.{HttpURLConnection, URL}
 import java.io.{BufferedReader, InputStreamReader, OutputStreamWriter}
 import lc.LCFramework
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 
 class ServerAuthSpec extends AnyFunSuite {
 

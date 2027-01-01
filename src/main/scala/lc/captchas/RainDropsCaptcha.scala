@@ -10,7 +10,7 @@ import javax.imageio.stream.MemoryCacheImageOutputStream;
 import lc.captchas.interfaces.ChallengeProvider
 import lc.captchas.interfaces.Challenge
 import lc.misc.GifSequenceWriter
-import java.util.{List => JavaList, Map => JavaMap}
+import java.util.{List as JavaList, Map as JavaMap}
 import lc.misc.HelperFunctions
 
 class Drop {

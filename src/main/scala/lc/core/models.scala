@@ -1,7 +1,7 @@
 package lc.core
 
-import zio.blocks.schema._
-import zio.blocks.schema.json._
+import zio.blocks.schema.*
+import zio.blocks.schema.json.*
 import zio.blocks.schema.codec.BinaryCodec
 import java.nio.ByteBuffer
 
@@ -10,8 +10,8 @@ case class Size(height: Int, width: Int)
 
 case class Parameters(level: String, media: String, input_type: String, size: String)
 object Parameters {
-  implicit val schema: Schema[Parameters] = Schema.derived
-  implicit val codec: BinaryCodec[Parameters] = schema.derive(JsonFormat.deriver)
+  given schema: Schema[Parameters] = Schema.derived
+  given codec: BinaryCodec[Parameters] = schema.derive(JsonFormat.deriver)
 }
 
 object BufferEncoder {
@@ -44,16 +44,16 @@ case class Id(id: String) extends ByteConvert {
   }
 }
 object Id {
-  implicit val schema: Schema[Id] = Schema.derived
-  implicit val codec: BinaryCodec[Id] = schema.derive(JsonFormat.deriver)
+  given schema: Schema[Id] = Schema.derived
+  given codec: BinaryCodec[Id] = schema.derive(JsonFormat.deriver)
 }
 
 case class Image(image: Array[Byte]) extends ByteConvert { def toBytes(): Array[Byte] = { image } }
 
 case class Answer(answer: String, id: String)
 object Answer {
-  implicit val schema: Schema[Answer] = Schema.derived
-  implicit val codec: BinaryCodec[Answer] = schema.derive(JsonFormat.deriver)
+  given schema: Schema[Answer] = Schema.derived
+  given codec: BinaryCodec[Answer] = schema.derive(JsonFormat.deriver)
 }
 
 case class Success(result: String) extends ByteConvert {
@@ -62,8 +62,8 @@ case class Success(result: String) extends ByteConvert {
   }
 }
 object Success {
-  implicit val schema: Schema[Success] = Schema.derived
-  implicit val codec: BinaryCodec[Success] = schema.derive(JsonFormat.deriver)
+  given schema: Schema[Success] = Schema.derived
+  given codec: BinaryCodec[Success] = schema.derive(JsonFormat.deriver)
 }
 
 case class Error(message: String) extends ByteConvert {
@@ -72,8 +72,8 @@ case class Error(message: String) extends ByteConvert {
   }
 }
 object Error {
-  implicit val schema: Schema[Error] = Schema.derived
-  implicit val codec: BinaryCodec[Error] = schema.derive(JsonFormat.deriver)
+  given schema: Schema[Error] = Schema.derived
+  given codec: BinaryCodec[Error] = schema.derive(JsonFormat.deriver)
 }
 
 case class CaptchaConfig(
@@ -112,8 +112,8 @@ case class AppConfig(
   )
 }
 object AppConfig {
-  implicit val schema: Schema[AppConfig] = Schema.derived
-  implicit val codec: BinaryCodec[AppConfig] = schema.derive(JsonFormat.deriver)
+  given schema: Schema[AppConfig] = Schema.derived
+  given codec: BinaryCodec[AppConfig] = schema.derive(JsonFormat.deriver)
 }
 case class ConfigField(
     port: Option[Int] = None,

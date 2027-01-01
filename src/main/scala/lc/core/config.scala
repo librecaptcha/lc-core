@@ -1,10 +1,10 @@
 package lc.core
 
 import scala.io.Source.fromFile
-import zio.blocks.schema._
-import zio.blocks.schema.json._
+import zio.blocks.schema.*
+import zio.blocks.schema.json.*
 import java.io.{FileNotFoundException, File, PrintWriter}
-import java.{util => ju}
+import java.{util as ju}
 import lc.misc.HelperFunctions
 import java.nio.ByteBuffer
 

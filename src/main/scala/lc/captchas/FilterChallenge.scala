@@ -1,13 +1,13 @@
 package lc.captchas
 
-import com.sksamuel.scrimage._
-import com.sksamuel.scrimage.filter._
+import com.sksamuel.scrimage.*
+import com.sksamuel.scrimage.filter.*
 import java.awt.image.BufferedImage
 import java.awt.Font
 import java.awt.Color
 import lc.captchas.interfaces.ChallengeProvider
 import lc.captchas.interfaces.Challenge
-import java.util.{List => JavaList, Map => JavaMap}
+import java.util.{List as JavaList, Map as JavaMap}
 import java.io.ByteArrayOutputStream
 import lc.misc.PngImageWriter
 import lc.misc.HelperFunctions
@@ -52,7 +52,7 @@ class FilterChallenge extends ChallengeProvider {
     val stringWidth = g.getFontMetrics().stringWidth(secret)
     val scaleX = if (stringWidth > width) width / (stringWidth.toDouble) else 1d
     val margin = if (stringWidth > width) 0 else (width - stringWidth)
-    val xOffset = (margin * r.nextDouble).toInt
+    val xOffset = (margin * r.nextDouble()).toInt
     g.scale(scaleX, 1d)
     g.drawString(secret, xOffset, fontHeight)
     g.dispose()
