@@ -3,7 +3,7 @@ lazy val root = (project in file(".")).settings(
     List(
       organization := "com.example",
       scalaVersion := "3.9.0",
-      version := "0.2.1-snapshot"
+      version := "2.0.2"
       // semanticdbEnabled := true,
       // semanticdbVersion := scalafixSemanticdb.revision
 
