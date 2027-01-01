@@ -46,8 +46,13 @@ class QuickStartUser(SequentialTaskSet):
         resp = self.client.post(url='/v2/answer', json=answerBody, name="/answer")
         if resp.status_code != 200:
             print("\nError on /answer endpoint: ")
-            print(resp)
-            print(resp.text)
+            error = getattr(resp, "error", None)
+            if error is not None:
+                print(f"Request error: {error!r}")
+            else:
+                print(f"HTTP status: {resp.status_code}")
+            if resp.text is not None:
+                print(resp.text)
             print("----------------END.ANSWER-------------------\n\n")
 
 

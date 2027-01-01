@@ -32,7 +32,7 @@ class QuickStartUser(SequentialTaskSet):
           if not uuid:
             resp.failure("uuid not returned on /captcha endpoint: " + resp.text)
 
-        with self.client.get(url="/v2/media?id=%s" % uuid, name="/media", stream=True, catch_response = True) as resp:
+        with self.client.get(url="/v2/media?id=%s" % uuid, name="/media", catch_response = True) as resp:
           if resp.status_code != 200:
             resp.failure("Status was not 200: " + resp.text)
 
@@ -52,10 +52,22 @@ class QuickStartUser(SequentialTaskSet):
        mediaFileName = "tests/test-%s.png" % uuid
        with open(mediaFileName, "wb") as f:
            f.write(media)
-       #ocrResult = subprocess.Popen("gocr %s" % mediaFileName, shell=True, stdout=subprocess.PIPE)
-       ocrResult = subprocess.Popen("tesseract %s stdout -l eng" % mediaFileName, shell=True, stdout=subprocess.PIPE)
-       ocrAnswer = ocrResult.stdout.readlines()[0].strip().decode()
-       return ocrAnswer
+       try:
+           ocrResult = subprocess.run(
+               ["tesseract", mediaFileName, "stdout", "-l", "eng"],
+               check=True,
+               capture_output=True,
+               text=True,
+           )
+       except FileNotFoundError as error:
+           raise RuntimeError("Tesseract OCR is required to run the functional test") from error
+       except subprocess.CalledProcessError as error:
+           raise RuntimeError(f"Tesseract failed: {error.stderr.strip()}") from error
+
+       ocrAnswer = ocrResult.stdout.strip()
+       if not ocrAnswer:
+           raise RuntimeError(f"Tesseract returned no answer for {mediaFileName}")
+       return ocrAnswer.splitlines()[0]
 
 
 
