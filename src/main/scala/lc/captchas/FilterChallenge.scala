@@ -77,7 +77,7 @@ class FilterType1 extends FilterType {
   override def applyFilter(image: ImmutableImage, hardLevel: Boolean): ImmutableImage = {
     val radius = if (hardLevel) 3 else 2
     val blur = new GaussianBlurFilter(radius)
-    val smear = new SmearFilter(com.sksamuel.scrimage.filter.SmearType.Circles, 10, 10, 10, 0, 1)
+    val smear = new SmearFilter(com.sksamuel.scrimage.filter.SmearType.Circles, 10, 0.1f, 10, 1, 1)
     val diffuse = new DiffuseFilter(radius.toFloat)
     blur.apply(image)
     diffuse.apply(image)
@@ -89,7 +89,7 @@ class FilterType1 extends FilterType {
 class FilterType2 extends FilterType {
   override def applyFilter(image: ImmutableImage, hardLevel: Boolean): ImmutableImage = {
     val radius = if (hardLevel) 2f else 1f
-    val smear = new SmearFilter(com.sksamuel.scrimage.filter.SmearType.Circles, 10, 10, 10, 0, 1)
+    val smear = new SmearFilter(com.sksamuel.scrimage.filter.SmearType.Circles, 10, 0.1f, 10, 1, 1)
     val diffuse = new DiffuseFilter(radius)
     val ripple = new RippleFilter(com.sksamuel.scrimage.filter.RippleType.Noise, 1, 1, 0.005.toFloat, 0.005.toFloat)
     diffuse.apply(image)
