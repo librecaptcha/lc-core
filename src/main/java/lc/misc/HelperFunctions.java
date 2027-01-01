@@ -1,11 +1,11 @@
 package lc.misc;
 
 import java.awt.*;
-import java.util.Random;
+import java.security.SecureRandom;
 
 public class HelperFunctions {
 
-  private static Random random = new Random();
+  private static SecureRandom random = new SecureRandom();
 
   public static synchronized void setSeed(long seed) {
     random.setSeed(seed);
